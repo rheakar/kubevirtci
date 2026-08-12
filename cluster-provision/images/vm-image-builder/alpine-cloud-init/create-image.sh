@@ -41,7 +41,8 @@ if [ "${ARCHITECTURE}" != "s390x" ] && [ "${ARCHITECTURE}" != "ppc64le" ]; then
 fi
 
 if [ ! -f alpine-make-vm-image ]; then
-    curl  https://raw.githubusercontent.com/kubevirt/alpine-make-vm-image/master/alpine-make-vm-image -o alpine-make-vm-image
+    # https://github.com/prb112/kubevirt-alpine-make-vm-image/tree/ci-alpine
+    curl  https://raw.githubusercontent.com/prb112/kubevirt-alpine-make-vm-image/ci-alpine/alpine-make-vm-image -o alpine-make-vm-image
     chmod 755 alpine-make-vm-image
 fi
 
