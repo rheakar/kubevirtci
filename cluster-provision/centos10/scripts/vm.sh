@@ -239,7 +239,7 @@ if [ "$(uname -m)" == "s390x" ]; then
     -monitor unix:/tmp/qemu-monitor.sock,server,nowait \
     ${QEMU_ARGS}"
 elif [ "$(uname -m)" == "ppc64le" ]; then
-  qemu_system_cmd="qemu-system-ppc64 \
+  qemu_system_cmd="qemu-kvm \
     -enable-kvm \
     -drive format=qcow2,file=${next},if=none,cache=unsafe,id=drive1 ${block_dev_drive_arg} \
     -device virtio-blk-pci,drive=drive1,bootindex=1 \
