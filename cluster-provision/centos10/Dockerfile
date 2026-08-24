@@ -1,5 +1,10 @@
 FROM registry.fedoraproject.org/fedora:43 AS base
 
+RUN for f in /etc/yum.repos.d/fedora*; do \
+        awk '/metalink=/{found=1} END{exit !found}' "$f" && \
+        sed -i 's/\(metalink=.*\)/\1\&protocol=https/' "$f"; \
+    done
+
 RUN dnf -y install \
     bind-utils \
     dnsmasq \
